@@ -1,0 +1,17 @@
+__pycache__/
+.venv/
+*.sqlite*
+*.key
+*.crt
+*.pem
+.quantumshield-identities/
+.env
+.env.*
+*.db
+*.db-*
+*.sqlite3-*
+*.p12
+*.pfx
+certs/
+backup*/
+*.zip

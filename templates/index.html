@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>QuantumShield · Communication lab</title>
+    <link rel="stylesheet" href="/static/style.css" />
+    <link rel="icon" href="/static/mark.svg" />
+    <script defer src="/static/app.js"></script>
+  </head>
+  <body>
+    <section id="gate">
+      <div class="intro">
+        <div class="logo">
+          <img src="/static/mark.svg" width="38" alt="" />QuantumShield
+        </div>
+        <div class="cover">
+          <div class="over">ESAIP &nbsp; / &nbsp; CYBERSECURITY LAB</div>
+          <h1>Post-quantum<br />messaging<span>.</span></h1>
+          <p>
+            Exchange messages, verify signed files and compare TLS performance
+            on your machine.
+          </p>
+          <svg
+            viewBox="0 0 480 143"
+            aria-label="Two peers connected via hybrid TLS"
+            role="img"
+          >
+            <g fill="none" stroke="#61e3c3" stroke-width="1.5">
+              <path
+                d="M50 72C145 72 140 10 240 72S335 72 430 72M50 72C145 72 140 134 240 72S335 72 430 72"
+              />
+              <path stroke-dasharray="3 7" d="M50 72H430" />
+              <circle cx="50" cy="72" r="32" />
+              <circle cx="430" cy="72" r="32" />
+              <g fill="#153568">
+                <circle cx="50" cy="72" r="25" />
+                <circle cx="430" cy="72" r="25" />
+                <rect x="187" y="52" width="106" height="40" rx="20" />
+              </g>
+            </g>
+            <g
+              fill="white"
+              text-anchor="middle"
+              font-size="16"
+              font-weight="600"
+            >
+              <text x="50" y="78">A</text>
+              <text x="430" y="78">B</text>
+              <text x="240" y="77" font-size="13">TLS 1.3</text>
+            </g>
+          </svg>
+        </div>
+        <small
+          >Local research prototype &nbsp; / &nbsp; Use sample data only</small
+        >
+      </div>
+      <div class="access">
+        <form id="auth">
+          <div class="over">LOCAL WORKSPACE</div>
+          <h2 id="heading">Sign in</h2>
+          <p id="helper">Use your account on this computer.</p>
+          <label
+            >Username<input
+              id="username"
+              required
+              autocomplete="username"
+              maxlength="24"
+              placeholder="alice"
+          /></label>
+          <label
+            >Password<input
+              id="password"
+              type="password"
+              autocomplete="current-password"
+              minlength="12"
+              maxlength="128"
+              required
+              placeholder="At least 12 characters"
+          /></label>
+          <p id="authError" class="error" role="alert"></p>
+          <button id="submit">Sign in</button
+          ><button type="button" class="plain" id="toggle">
+            Create an account
+          </button>
+          <details>
+            <summary>First time here?</summary>
+            <p>
+              Create one account here and a second in a private window. Enter
+              the other username to connect. Both accounts run on this computer.
+            </p>
+          </details>
+        </form>
+      </div>
+    </section>
+    <div id="workspace" hidden>
+      <header>
+        <div class="logo">
+          <img src="/static/mark.svg" alt="" width="33" />QuantumShield
+        </div>
+        <nav>
+          <button data-tab="chat" class="selected">Messenger</button
+          ><button data-tab="security">Security</button
+          ><button data-tab="bench">Benchmark</button>
+        </nav>
+        <div class="row">
+          <strong id="myName"></strong
+          ><button class="outline" id="logout">Sign out</button>
+        </div>
+      </header>
+      <main>
+        <div id="notice" role="status" hidden></div>
+        <section id="chat">
+          <div class="top">
+            <div>
+              <div class="over">COMMUNICATIONS</div>
+              <h2>Messenger</h2>
+            </div>
+            <b class="pill" id="status">Offline</b>
+          </div>
+          <form id="connect" class="card row">
+            <label for="peer">Recipient</label
+            ><input
+              id="peer"
+              placeholder="Other account username"
+              required
+              maxlength="24"
+              autocomplete="off"
+            /><button id="join">Connect</button
+            ><button type="button" hidden id="clear" class="danger">
+              End &amp; clear
+            </button>
+          </form>
+          <div class="grid">
+            <section class="card talk">
+              <div class="row spread">
+                <h3 id="title">Conversation</h3>
+                <small id="countdown"></small>
+              </div>
+              <div id="messages" role="log"></div>
+              <form id="compose" class="row">
+                <input
+                  id="text"
+                  aria-label="Message"
+                  maxlength="1024"
+                  placeholder="Write a message"
+                  autocomplete="off"
+                  disabled
+                  required
+                /><button disabled id="send">Send</button>
+              </form>
+            </section>
+            <div class="stack">
+              <section class="card">
+                <h3>Secure file transfer</h3>
+                <p>5 MiB per file · 20 MiB or 30 files per channel</p>
+                <form id="fileForm">
+                  <input
+                    type="file"
+                    id="file"
+                    aria-label="File"
+                    required
+                    disabled
+                  /><button id="upload" disabled>Send file</button>
+                </form>
+                <progress
+                  id="progress"
+                  max="100"
+                  hidden
+                  aria-label="Upload progress"
+                ></progress>
+                <small id="transferStatus" role="status"></small>
+                <div id="files"></div>
+              </section>
+              <section class="card ink">
+                <div class="over">INTERNAL CHANNEL</div>
+                <h3 id="protocol">No active connection</h3>
+                <div id="crypto"></div>
+              </section>
+            </div>
+          </div>
+        </section>
+        <section id="security" hidden>
+          <div class="top">
+            <div>
+              <div class="over">ACCOUNT MONITORING</div>
+              <h2>Security activity</h2>
+            </div>
+            <button id="refresh" class="light">Refresh</button>
+          </div>
+          <div id="metrics"></div>
+          <section class="card">
+            <div class="row spread">
+              <h3>Recent events</h3>
+              <button class="light" id="auditExport">Export CSV</button>
+            </div>
+            <p>
+              Your latest 300 events. Times are local. Message text and file
+              contents are excluded.
+            </p>
+            <div class="scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Time</th>
+                    <th>Event</th>
+                    <th>Peer</th>
+                    <th>Duration</th>
+                  </tr>
+                </thead>
+                <tbody id="events"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+        <section id="bench" hidden>
+          <div class="top">
+            <div>
+              <div class="over">PERFORMANCE LAB</div>
+              <h2>TLS comparison</h2>
+            </div>
+            <button id="run">Run benchmark</button>
+          </div>
+          <div class="card">
+            <h3>Hybrid vs. classical key exchange</h3>
+            <p>
+              Five trials per group on this machine, alternating order. Both use
+              TLS 1.3, ML-DSA-65 and AES-256-GCM. This test opens separate
+              channels and leaves the messenger unchanged.
+            </p>
+            <div id="benchStatus" role="status"></div>
+            <div id="bars"></div>
+            <div id="results" hidden>
+              <div class="row spread">
+                <h3>All trials</h3>
+                <button id="export" class="light">Export CSV</button>
+              </div>
+              <div class="scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Trial</th>
+                      <th>Group</th>
+                      <th>Setup (ms)</th>
+                      <th>Message (ms)</th>
+                      <th>File (ms)</th>
+                    </tr>
+                  </thead>
+                  <tbody id="trials"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <div class="card explanation">
+            <h3>Reading these measurements</h3>
+            <p>
+              Setup includes temporary certificates, process startup, readiness
+              retries and handshake verification. Message time covers a 128-byte
+              delivery. File time includes signing, transferring and verifying
+              256 KiB. Medians use independent scales. These are local
+              application timings, not isolated algorithm speeds.
+            </p>
+          </div>
+        </section>
+        <footer>
+          Local lab · Both endpoints run on this server, which can read content.
+          Use test data. Channels clear after 30 minutes without a send or when
+          either user ends them. Signing out leaves the channel available to the
+          other user.
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>

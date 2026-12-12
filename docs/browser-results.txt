@@ -1,0 +1,6 @@
+bob connected
+alice connected
+Binary download matched
+Binary download matched
+Browser errors: []
+Browser checks complete

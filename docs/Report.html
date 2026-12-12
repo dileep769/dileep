@@ -1,0 +1,42 @@
+<!doctype html><meta charset=utf-8><title>QuantumShield | Project report</title>
+<style>@page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;color:#14294a;font:10.7pt/1.42 Arial,sans-serif}
+section{width:210mm;padding:17mm;position:relative;height:297mm;break-after:page}section:last-child{break-after:auto}
+header,footer{display:flex;justify-content:space-between;font-size:10pt;font-weight:bold;letter-spacing:1px;color:#2456cd}
+header{border-bottom:2px solid #2456cd;padding-bottom:12px}footer{position:absolute;bottom:13mm;left:17mm;right:17mm;border-top:1px solid #d5dce7;padding-top:10px;font-size:9pt}
+h1{font-size:30pt;line-height:1.08;letter-spacing:-1.3px;margin:26px 0 12px}h2{font-size:15pt;margin:17px 0 5px}p{margin:6px 0 13px}aside{background:#e8f6f3;padding:17px;border-left:4px solid #0e947b;margin:16px 0}table{width:100%;border-collapse:collapse;font-size:10.5pt}th,td{text-align:left;padding:8px;border-bottom:1px solid #cfdeed}th{background:#11284b;color:white}img{display:block;width:90%;margin:16px auto}small{color:#536680}b{color:#2456cd}li{margin-bottom:8px}</style>
+<section><header>QUANTUMSHIELD <span>ESAIP &nbsp; / &nbsp; PROJECT REPORT</span></header>
+<h1>Post-quantum communication<br>on a local TLS channel</h1>
+<p>Dileep Kumar Reddy Kolli &nbsp; · &nbsp; MSc Cybersecurity &amp; Data Science</p>
+<aside><strong>Research question</strong><br>Can two authenticated accounts exchange messages and signed files through a hybrid TLS channel while detecting changes to file contents and metadata?</aside>
+<h2>How delivery works</h2>
+<p>Two browser sessions connect to a Python web application over HTTPS. The application maps each account pair to a separate room. It starts two OpenSSL processes on the same host and checks the negotiated parameters before accepting a message.</p>
+<table><tr><th>Layer</th><th>Mechanism</th></tr>
+<tr><td>Browser access</td><td>Local HTTPS, password login and expiring sessions</td></tr>
+<tr><td>Internal key exchange</td><td>TLS 1.3 with X25519MLKEM768</td></tr>
+<tr><td>Peer authentication</td><td>Mutual verification of temporary ML-DSA-65 certificates</td></tr>
+<tr><td>Internal record protection</td><td>TLS_AES_256_GCM_SHA384</td></tr>
+<tr><td>File verification</td><td>SHA-256 digest and ML-DSA-65 signed manifest</td></tr></table>
+<h2>What the signatures cover</h2><p>The signed manifest binds the file hash to both account names, the two internal roles, transfer ID, time, filename and byte count. The receiver verifies the signature and the received bytes. The download route checks them again and restricts access to the named recipient.</p>
+<h2>Trust boundary</h2><p>The host controls both endpoints and can read plaintext. A temporary signing key represents a temporary lab endpoint. It does not establish a person's real-world identity. The browser connection uses a separate certificate. This prototype does not provide end-to-end encryption between devices.</p>
+<footer>LOCAL RESEARCH PROTOTYPE<span>01 / 03</span></footer></section>
+<section><header>QUANTUMSHIELD<span>DEMONSTRATION</span></header>
+<h1>Two accounts, one conversation</h1><p>In this browser test, separate authenticated sessions exchanged a message and a sample file in each direction. The screenshot shows the recipient's successful browser checksum check.</p>
+<img src="messenger.png">
+<h2>How to present the demo</h2><ol><li>Register a second user in a private window. Connect each account to the other by username. Point out the internal TLS settings.</li><li>Send sample.txt. Expand the transfer details and choose Verify &amp; download as the recipient. The browser hashes the received bytes before saving.</li><li>Open Security to review the two account histories. End the channel to clear its messages and files for both participants.</li></ol>
+<footer>CAPTURE FROM THE TEST RUN<span>02 / 03</span></footer></section>
+<section><header>QUANTUMSHIELD<span>VALIDATION</span></header>
+<h1>Measured results</h1><p>Five trials per group ran on a single Linux host. The order alternated between rounds. Both groups used the same signature scheme, cipher suite and file verification process. All values below are medians in milliseconds.</p>
+<table><tr><th>Key exchange</th><th>Setup</th><th>Message</th><th>File</th></tr><tr><td>X25519MLKEM768</td><td>18.184</td><td>0.358</td><td>11.673</td></tr><tr><td>X25519</td><td>18.786</td><td>0.306</td><td>11.792</td></tr></table>
+<small>Python 3.12.16 &nbsp; · &nbsp; OpenSSL 3.5.10 &nbsp; · &nbsp; 128-byte message &nbsp; · &nbsp; 256 KiB file</small>
+<h2>What the numbers mean</h2><p>Setup includes generating certificates, launching processes, waiting for the listener and verifying the handshake. The message measurement checks exact receipt. The file measurement includes signing, transmission and verification. None of these timings include the browser.</p>
+<p>The hybrid median for file delivery differed from the X25519 baseline by 0.119 ms. Small differences in five trials can reflect process scheduling. The experiment demonstrates that both modes worked under the same application workload. A larger controlled study would be required to rank them.</p>
+<aside><strong>19 automated tests passed.</strong> The integration suite exercised actual loopback TLS connections, account isolation, expiration and rejection of altered data. A separate Chromium run compared the downloaded bytes with the original in both directions.</aside>
+<h2>Checks worth reproducing</h2>
+<table><tr><th>Condition</th><th>Observed outcome</th></tr>
+<tr><td>Classical-only client on a hybrid channel</td><td>Handshake rejected</td></tr>
+<tr><td>Missing or untrusted client certificate</td><td>Handshake rejected</td></tr>
+<tr><td>Sender or unrelated user requests download</td><td>File withheld</td></tr>
+<tr><td>Contents, filename or signature changed</td><td>Download blocked</td></tr>
+<tr><td>Transfer at 5 MiB and one byte over</td><td>Accepted, then rejected</td></tr></table>
+<p><small>Reproduction files in docs include results.json, test-results.txt and browser-results.txt. These checks cover selected cases and do not constitute an independent security audit.</small></p>
+<footer>LOCAL LOOPBACK MEASUREMENTS<span>03 / 03</span></footer></section>

@@ -1,0 +1,89 @@
+{
+  "rows": [
+    {
+      "trial": 1,
+      "group": "X25519MLKEM768",
+      "setup_ms": 22.833,
+      "message_ms": 0.495,
+      "file_ms": 11.837
+    },
+    {
+      "trial": 1,
+      "group": "X25519",
+      "setup_ms": 24.351,
+      "message_ms": 0.333,
+      "file_ms": 16.44
+    },
+    {
+      "trial": 2,
+      "group": "X25519",
+      "setup_ms": 17.3,
+      "message_ms": 0.306,
+      "file_ms": 12.313
+    },
+    {
+      "trial": 2,
+      "group": "X25519MLKEM768",
+      "setup_ms": 16.422,
+      "message_ms": 0.336,
+      "file_ms": 10.734
+    },
+    {
+      "trial": 3,
+      "group": "X25519MLKEM768",
+      "setup_ms": 16.482,
+      "message_ms": 0.361,
+      "file_ms": 13.068
+    },
+    {
+      "trial": 3,
+      "group": "X25519",
+      "setup_ms": 17.392,
+      "message_ms": 0.347,
+      "file_ms": 11.792
+    },
+    {
+      "trial": 4,
+      "group": "X25519",
+      "setup_ms": 21.61,
+      "message_ms": 0.289,
+      "file_ms": 10.37
+    },
+    {
+      "trial": 4,
+      "group": "X25519MLKEM768",
+      "setup_ms": 18.184,
+      "message_ms": 0.35,
+      "file_ms": 11.132
+    },
+    {
+      "trial": 5,
+      "group": "X25519MLKEM768",
+      "setup_ms": 22.848,
+      "message_ms": 0.358,
+      "file_ms": 11.673
+    },
+    {
+      "trial": 5,
+      "group": "X25519",
+      "setup_ms": 18.786,
+      "message_ms": 0.281,
+      "file_ms": 11.437
+    }
+  ],
+  "medians": {
+    "X25519MLKEM768": {
+      "setup_ms": 18.184,
+      "message_ms": 0.358,
+      "file_ms": 11.673
+    },
+    "X25519": {
+      "setup_ms": 18.786,
+      "message_ms": 0.306,
+      "file_ms": 11.792
+    }
+  },
+  "openssl": "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)",
+  "python": "3.12.16",
+  "at": "2026-12-12T16:51:42.116928+00:00"
+}

@@ -1,0 +1,37 @@
+QUANTUMSHIELD  |  WINDOWS + UBUNTU WSL
+
+1. Extract the entire ZIP into a new folder. Keep the old project.
+2. Double-click Start QuantumShield.cmd and leave the window open.
+3. When "Running on" appears, visit https://127.0.0.1:5443
+4. Create an account such as alice with a unique lab password (12+ characters).
+5. In a separate private window (Ctrl+Shift+N), visit the same address.
+   Create bob with a different lab password. Two ordinary tabs share one login.
+6. In Alice's window enter bob and click Connect. In Bob's enter alice
+   and click Connect. Send a message and sample.txt. In the receiving
+   window choose Verify & download. Both browsers check SHA-256 automatically.
+7. Open Security to review activity. Under Benchmark click Run benchmark
+   and export the trials. Use End & clear before signing out to remove
+   both sides' messages and files. Ctrl+C in the launcher stops the server.
+
+This is a local teaching app. Both endpoints run on one server that can
+read the data. Use sample files only. No private keys are packaged.
+
+HTTPS
+The launcher creates a self-signed certificate. The browser may flag it.
+Use only the exact loopback URL above. Compare the SHA-256 certificate
+fingerprint in the browser's certificate details with the terminal before
+accepting a local exception. If they differ, stop. Do not change global
+browser settings or install a system-wide trust certificate.
+
+TROUBLESHOOTING
+* Start from the extracted folder, not the ZIP preview.
+* If already in Ubuntu/WSL, open the folder with launch.sh and type
+  bash launch.sh
+* From PowerShell opened in that same folder type
+  wsl.exe bash ./launch.sh
+* No Flask? The launcher tries the existing Phase 3 virtual environment
+  and can install a separate copy under your Linux home. Initial setup
+  may require internet and python3-venv. Use the same Ubuntu distribution
+  that ran Phase 4. See README.md for details.
+* Port 5443 busy? Stop the previous copy of this version with Ctrl+C.
+* Test logs, measurements and a short report are in docs.

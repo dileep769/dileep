@@ -1,0 +1,27 @@
+Python: python3
+OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)
+Available for TLS: X25519MLKEM768 and ML-DSA-65.
+test_classical_only_group_rejected (test_quantumshield.ChatTests.test_classical_only_group_rejected) ... ok
+test_client_certificate_required (test_quantumshield.ChatTests.test_client_certificate_required) ... ok
+test_demo_negotiates_and_delivers_unicode (test_quantumshield.ChatTests.test_demo_negotiates_and_delivers_unicode) ... ok
+test_setup_preserves_existing_keys (test_quantumshield.ChatTests.test_setup_preserves_existing_keys) ... ok
+test_untrusted_client_with_same_name_rejected (test_quantumshield.ChatTests.test_untrusted_client_with_same_name_rejected) ... ok
+test_wrong_server_name_rejected (test_quantumshield.ChatTests.test_wrong_server_name_rejected) ... ok
+test_authentication_and_origin (test_workspace.Lab.test_authentication_and_origin) ... ok
+test_benchmark_isolated (test_workspace.Lab.test_benchmark_isolated) ... ok
+test_bidirectional_and_sender_binding (test_workspace.Lab.test_bidirectional_and_sender_binding) ... ok
+test_browser_digest_required (test_workspace.Lab.test_browser_digest_required) ... ok
+test_cleanup_and_stale_request (test_workspace.Lab.test_cleanup_and_stale_request) ... ok
+test_file_both_directions_and_limits (test_workspace.Lab.test_file_both_directions_and_limits) ... ok
+test_idle_timeout (test_workspace.Lab.test_idle_timeout) ... ok
+test_logout_revokes_token (test_workspace.Lab.test_logout_revokes_token) ... ok
+test_rate_limit (test_workspace.Lab.test_rate_limit) ... ok
+test_recipient_only_and_conversation_isolation (test_workspace.Lab.test_recipient_only_and_conversation_isolation) ... ok
+test_registration_password_hash_and_duplicate (test_workspace.Lab.test_registration_password_hash_and_duplicate) ... ok
+test_room_timeout (test_workspace.Lab.test_room_timeout) ... ok
+test_signature_data_and_metadata_tampering (test_workspace.Lab.test_signature_data_and_metadata_tampering) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 3.486s
+
+OK
